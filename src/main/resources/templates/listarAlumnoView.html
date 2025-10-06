@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Alumnos</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #f4f7fa;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        a.nuevo {
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+
+        a.nuevo:hover {
+            background: #218838;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tr:hover {
+            background: #e9f1ff;
+        }
+
+        a.action {
+            text-decoration: none;
+            color: white;
+            background: #007bff;
+            padding: 6px 10px;
+            border-radius: 5px;
+            margin: 0 5px;
+            transition: 0.3s;
+        }
+
+        a.action:hover {
+            background: #0056b3;
+        }
+
+        a.delete {
+            background: #dc3545;
+        }
+
+        a.delete:hover {
+            background: #b02a37;
+        }
+
+        .nav-links {
+            margin-bottom: 20px;
+        }
+
+        .nav-links a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="nav-links">
+    <a href="/curso/listar">Ver Cursos</a> |
+    <a href="/alumno/listar">Ver Alumnos</a>
+</div>
+<h1>Listado de Alumnos</h1>
+<a href="/alumno/nuevo" class="nuevo">➕ Nuevo Alumno</a>
+<table>
+    <thead>
+    <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Apellidos</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Edad</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="a : ${lista}">
+        <td th:text="${a.codigo}"></td>
+        <td th:text="${a.nombre}"></td>
+        <td th:text="${a.apellidos}"></td>
+        <td th:text="${a.email}"></td>
+        <td th:text="${a.telefono}"></td>
+        <td th:text="${a.edad}"></td>
+        <td>
+            <a th:href="@{'/alumno/editar/' + ${a.codigo}}" class="action">✏️ Editar</a>
+            <a th:href="@{'/alumno/eliminar/' + ${a.codigo}}" class="action delete">🗑️ Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
